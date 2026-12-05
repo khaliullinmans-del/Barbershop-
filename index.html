@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>THE BLADE — барбершоп</title>
+  <meta name="description" content="Барбершоп для мужчин и женщин. Выбери стрижку под свою длину волос и запишись через WhatsApp.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700&family=Oswald:wght@400;600&family=Playfair+Display:ital,wght@0,700;1,600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <header class="topbar">
+    <button class="logo" data-go="intro">THE <span>BLADE</span></button>
+    <button class="link-btn" id="scheduleBtn">🕒 График работы</button>
+  </header>
+
+  <main>
+    <!-- ВХОД В БАРБЕРШОП -->
+    <section class="screen active" id="intro">
+      <div class="shop wall">
+        <div class="pole pole--l" aria-hidden="true"></div>
+
+        <div class="shop__center">
+          <div class="neon">BARBERSHOP</div>
+
+          <div class="mirror">
+            <p class="mirror__small">добро пожаловать в</p>
+            <h1>THE <span>BLADE</span></h1>
+            <p class="mirror__text">Классические и современные стрижки для мужчин и женщин. Присаживайся в кресло, выбери образ и запишись за минуту.</p>
+            <button class="btn" data-go="gender">Войти в барбершоп</button>
+          </div>
+
+          <div class="open-sign">OPEN</div>
+        </div>
+
+        <div class="pole pole--r" aria-hidden="true"></div>
+      </div>
+    </section>
+
+    <!-- ВЫБОР: МУЖЧИНА / ЖЕНЩИНА -->
+    <section class="screen" id="gender">
+      <div class="wrap">
+        <h2 class="h">Кого будем <em>стричь?</em></h2>
+        <div class="grid2">
+          <article class="pick" data-gender="men">
+            <div class="pick__icon">💈</div>
+            <h3>Мужские стрижки</h3>
+            <p>10 вариантов под твою длину волос</p>
+            <button class="btn" type="button">Посмотреть 10 вариантов</button>
+          </article>
+          <article class="pick" data-gender="women">
+            <div class="pick__icon">💇‍♀️</div>
+            <h3>Женские стрижки</h3>
+            <p>10 вариантов под твою длину волос</p>
+            <button class="btn" type="button">Посмотреть 10 вариантов</button>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ДЛИНА ВОЛОС -->
+    <section class="screen" id="length">
+      <div class="wrap">
+        <button class="back" data-go="gender">← Назад</button>
+        <h2 class="h">Какая у вас <em>длина волос?</em></h2>
+        <div class="grid3" id="lengthGrid"></div>
+      </div>
+    </section>
+
+    <!-- 10 СТРИЖЕК -->
+    <section class="screen" id="styles">
+      <div class="wrap">
+        <button class="back" data-go="length">← Назад</button>
+        <h2 class="h" id="stylesTitle"></h2>
+        <div class="styles" id="stylesGrid"></div>
+        <p class="note">Цены ориентировочные. Точную стоимость подтвердит мастер.</p>
+      </div>
+    </section>
+
+    <!-- ЗАПИСЬ -->
+    <section class="screen" id="booking">
+      <div class="wrap">
+        <button class="back" data-go="styles">← Назад</button>
+        <h2 class="h">Запись <em>на стрижку</em></h2>
+
+        <div class="book">
+          <div class="book__pick" id="bookPick"></div>
+
+          <form class="book__form" id="bookForm" novalidate>
+            <div class="field">
+              <label for="date">Дата</label>
+              <input type="date" id="date" required>
+            </div>
+            <div class="field">
+              <label for="time">Время</label>
+              <select id="time"></select>
+              <p class="hours" id="hoursNote"></p>
+            </div>
+            <div class="field">
+              <label for="name">Ваше имя (по желанию)</label>
+              <input type="text" id="name" maxlength="40" placeholder="Например, Алия">
+            </div>
+            <p class="error" id="error" role="alert"></p>
+            <button type="submit" class="btn btn--wa">Записаться в WhatsApp</button>
+            <p class="note">Откроется WhatsApp с готовым сообщением. Запись подтвердит администратор.</p>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <p>📍 ул. Примерная, 123 <span>(пробный адрес)</span></p>
+    <p>📞 +7 708 984 3007</p>
+    <p class="copy">© <span id="year"></span> THE BLADE · Пробный сайт</p>
+  </footer>
+
+  <!-- ГРАФИК РАБОТЫ -->
+  <div class="modal" id="scheduleModal" aria-hidden="true">
+    <div class="modal__box" role="dialog" aria-label="График работы">
+      <button class="modal__close" id="closeModal" aria-label="Закрыть">×</button>
+      <h3>График работы</h3>
+      <table class="sched"><tbody id="scheduleBody"></tbody></table>
+      <p class="modal__addr">📍 ул. Примерная, 123 (пробный адрес)<br>📞 +7 708 984 3007</p>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
